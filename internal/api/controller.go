@@ -34,7 +34,13 @@ func (a *Api) SwaggerHandler() http.HandlerFunc {
 
 // GetPaymentHandler returns an http.HandlerFunc that handles Payments GET requests.
 func (a *Api) GetPaymentHandler() http.HandlerFunc {
-	h := handlers.NewPaymentsHandler(a.paymentsRepo)
+	h := handlers.NewPaymentsHandler(a.paymentsRepo, a.bankClient)
 
 	return h.GetHandler()
+}
+
+// PostPaymentHandler returns an http.HandlerFunc for POST api/payments
+func (a *Api) PostPaymentHandler() http.HandlerFunc {
+	h := handlers.NewPaymentsHandler(a.paymentsRepo, a.bankClient)
+	return h.PostHandler()
 }

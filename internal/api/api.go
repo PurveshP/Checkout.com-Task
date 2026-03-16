@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"os"
 
+	"github.com/cko-recruitment/payment-gateway-challenge-go/internal/bankclient"
 	"github.com/cko-recruitment/payment-gateway-challenge-go/internal/repository"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -15,11 +17,16 @@ import (
 type Api struct {
 	router       *chi.Mux
 	paymentsRepo *repository.PaymentsRepository
+	bankClient   *bankclient.HttpBankClient
 }
 
 func New() *Api {
-	a := &Api{}
-	a.paymentsRepo = repository.NewPaymentsRepository()
+	bankURL := getenv("BANK_SIMULATOR_URL", "http://localhost:8080")
+
+	a := &Api{
+		paymentsRepo: repository.NewPaymentsRepository(),
+		bankClient:   bankclient.NewHttpBankClient(bankURL),
+	}
 	a.setupRouter()
 
 	return a
@@ -61,4 +68,13 @@ func (a *Api) setupRouter() {
 	a.router.Get("/swagger/*", a.SwaggerHandler())
 
 	a.router.Get("/api/payments/{id}", a.GetPaymentHandler())
+	a.router.Post("/api/payments", a.PostPaymentHandler())
+}
+
+// getEnv returns the environment variable value for key, or fallback if unset.
+func getenv(key, fallback string) string {
+	if value, ok := os.LookupEnv(key); ok {
+		return value
+	}
+	return fallback
 }
