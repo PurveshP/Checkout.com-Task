@@ -1,7 +1,7 @@
 package models
 
 const (
-	PaymentStatusAuthorised PaymentStatus = "Authorized"
+	PaymentStatusAuthorized PaymentStatus = "Authorized"
 	PaymentStatusDeclined   PaymentStatus = "Declined"
 )
 

@@ -61,7 +61,7 @@ func postJSON(t *testing.T, r *chi.Mux, body interface{}) *httptest.ResponseReco
 func TestGetPaymentHandler(t *testing.T) {
 	payment := models.PostPaymentResponse{
 		Id:                 "test-id",
-		PaymentStatus:      models.PaymentStatusAuthorised,
+		PaymentStatus:      models.PaymentStatusAuthorized,
 		CardNumberLastFour: 8877,
 		ExpiryMonth:        4,
 		ExpiryYear:         2035,
@@ -90,7 +90,7 @@ func TestGetPaymentHandler(t *testing.T) {
 		var response models.GetPaymentResponse
 		require.NoError(t, json.Unmarshal(w.Body.Bytes(), &response))
 		assert.Equal(t, "test-id", response.Id)
-		assert.Equal(t, models.PaymentStatusAuthorised, response.PaymentStatus)
+		assert.Equal(t, models.PaymentStatusAuthorized, response.PaymentStatus)
 		assert.Equal(t, 8877, response.CardNumberLastFour)
 
 	})
@@ -121,7 +121,7 @@ func TestPostPaymentHandler(t *testing.T) {
 		var response models.PostPaymentResponse
 		require.NoError(t, json.Unmarshal(w.Body.Bytes(), &response))
 		assert.NotEmpty(t, response.Id, "response id should not be empty")
-		assert.Equal(t, models.PaymentStatusAuthorised, response.PaymentStatus)
+		assert.Equal(t, models.PaymentStatusAuthorized, response.PaymentStatus)
 
 		assert.Equal(t, 8877, response.CardNumberLastFour)
 		assert.Equal(t, "GBP", response.Currency)
@@ -243,7 +243,7 @@ func TestPostPaymentHandler(t *testing.T) {
 		var getResponse models.GetPaymentResponse
 		require.NoError(t, json.Unmarshal(getW.Body.Bytes(), &getResponse))
 		assert.Equal(t, postResponse.Id, getResponse.Id)
-		assert.Equal(t, models.PaymentStatusAuthorised, getResponse.PaymentStatus)
+		assert.Equal(t, models.PaymentStatusAuthorized, getResponse.PaymentStatus)
 		assert.Equal(t, 8877, getResponse.CardNumberLastFour)
 	})
 

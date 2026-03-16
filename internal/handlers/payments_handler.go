@@ -83,7 +83,7 @@ func (h PaymentsHandler) PostHandler() http.HandlerFunc {
 
 		status := models.PaymentStatusDeclined
 		if bankResp.Authorized {
-			status = models.PaymentStatusAuthorised
+			status = models.PaymentStatusAuthorized
 		}
 
 		payment := models.PostPaymentResponse{
